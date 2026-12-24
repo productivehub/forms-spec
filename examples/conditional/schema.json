@@ -1,0 +1,36 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "accountType": {
+      "type": "string",
+      "enum": [
+        "personal",
+        "business"
+      ]
+    },
+    "company": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "accountType"
+  ],
+  "additionalProperties": false,
+  "if": {
+    "properties": {
+      "accountType": {
+        "const": "business"
+      }
+    },
+    "required": [
+      "accountType"
+    ]
+  },
+  "then": {
+    "required": [
+      "company"
+    ]
+  }
+}

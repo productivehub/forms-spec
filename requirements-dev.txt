@@ -1,0 +1,2 @@
+# Development checks only. The JSON specifications have no runtime dependencies.
+jsonschema==4.19.2

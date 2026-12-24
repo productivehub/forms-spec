@@ -1,0 +1,25 @@
+{
+  "type": "Group",
+  "label": "Account",
+  "elements": [
+    {
+      "type": "Control",
+      "scope": "#/properties/accountType",
+      "label": "Account type"
+    },
+    {
+      "type": "Control",
+      "scope": "#/properties/company",
+      "label": "Company",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "scope": "#/properties/accountType",
+          "schema": {
+            "const": "business"
+          }
+        }
+      }
+    }
+  ]
+}

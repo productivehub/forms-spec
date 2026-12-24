@@ -1,0 +1,23 @@
+{
+  "repository": "https://github.com/eclipsesource/jsonforms",
+  "tag": "v3.9.0",
+  "commit": "8a80d0599f3351655a1fd52efad649e09f5e8b82",
+  "files": {
+    "schemas/uischema.json": {
+      "upstream_path": "packages/vue-vuetify/dev/core/jsonschema/specification/uischema.json",
+      "sha256": "7f7612f08ace1f2145540ad70d084da246f76e2955780c820749f3da606370c4",
+      "modified": false
+    },
+    "schemas/rule.json": {
+      "upstream_path": "packages/vue-vuetify/dev/core/jsonschema/specification/rule.json",
+      "sha256": "e84a13d99b30674bdfe2149ef640ff4a715e9e2077cf5c3b5a36959957218dae",
+      "modified": false
+    },
+    "schemas/schema.json": {
+      "upstream_path": "packages/vue-vuetify/dev/core/jsonschema/specification/schema.json",
+      "sha256": "a99b568c9687a5398b738884863d777b8468c05c7e575c4d78131625854c7c95",
+      "modified": false
+    }
+  },
+  "json_schema_license_source": "https://raw.githubusercontent.com/json-schema-org/json-schema-spec/6c3b2203e0e3ed1ec143b29d2ed56d463ec67b61/LICENSE"
+}
