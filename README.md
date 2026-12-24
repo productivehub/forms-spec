@@ -18,8 +18,9 @@ JavaScript runtime.
 | [schemas/uischema.json](schemas/uischema.json) | Controls, labels, layouts, groups, and categories |
 | [schemas/rule.json](schemas/rule.json) | Conditional visibility and enablement rules |
 | [schemas/schema.json](schemas/schema.json) | JSON Schema Draft 7 meta-schema for data schemas |
+| [profiles/strict/v1/uischema.json](profiles/strict/v1/uischema.json) | Optional stricter UI schema for publishing forms ([guide](profiles/strict/v1/README.md)) |
 
-All three files are **byte-for-byte copies** of the upstream specifications.
+The three files in `schemas/` are **byte-for-byte copies** of the upstream specifications.
 Their original identifiers and validation behavior are preserved.
 [UPSTREAM.json](UPSTREAM.json) records the source commit, paths, and SHA-256
 checksums. This is a versioned extraction, not an automatically updated mirror.
@@ -96,6 +97,10 @@ JSON Forms runtime. For example, this UI meta-schema accepts only string control
 labels, and some branches are permissive. Read the
 [documented limitations](docs/integration.md#upstream-limitations) before building
 a renderer or treating validation as a complete conformance check.
+
+The separate [strict profile](profiles/strict/v1/README.md) closes the main gaps:
+it rejects incomplete elements and unknown options, and accepts `i18n` keys and
+hidden labels.
 
 Renderer-specific `options` are allowed by the upstream schema. Their meanings
 must be agreed by implementers; using them can reduce portability.

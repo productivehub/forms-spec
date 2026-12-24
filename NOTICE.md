@@ -33,7 +33,10 @@ to the bundled meta-schema alongside the project's MIT license.
 
 ## ProductiveHub
 
-Repository organization, documentation, examples, and development checks are
+The strict profile in `profiles/` is original to this repository. It describes the
+JSON Forms UI schema format and is not an upstream file.
+
+The profile, repository organization, documentation, examples, and development checks are
 Copyright (c) 2026 ProductiveHub contributors, licensed under MIT.
 
 No upstream JavaScript implementation, renderer, or framework package is included.

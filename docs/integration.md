@@ -93,6 +93,9 @@ This extraction deliberately keeps upstream behavior, including these gaps:
 - Validation cannot prove that a scope resolves, evaluate a rule, or ensure a
   renderer implements an element. Rules also permit extension properties.
 
+The [strict profile](../profiles/strict/v1/README.md) addresses the first four, except
+that it accepts boolean control labels but not label objects.
+
 The test suite records representative gaps so that future changes are deliberate.
 Do not claim full JSON Forms runtime compatibility based on passing this suite.
 
