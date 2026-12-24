@@ -1,0 +1,8 @@
+{
+  "fullName": "Alex Example",
+  "hasGuest": true,
+  "guestName": "Sam Example",
+  "photo": "file_01",
+  "acceptTerms": true,
+  "signature": "signature_01"
+}

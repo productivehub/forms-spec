@@ -1,0 +1,688 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/productivehub/forms-spec/profiles/strict/v1/uischema.json",
+  "title": "Forms Spec strict UI schema profile, v1",
+  "description": "A closed UI schema profile for authoring and publishing forms. Independent of, and not a drop-in replacement for, the upstream snapshot in /schemas.",
+  "allOf": [
+    {
+      "$ref": "#/definitions/element"
+    }
+  ],
+  "definitions": {
+    "element": {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "Control",
+            "Label",
+            "HorizontalLayout",
+            "VerticalLayout",
+            "Group",
+            "Categorization"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "Control"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "$ref": "#/definitions/control"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "Label"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "$ref": "#/definitions/label"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "HorizontalLayout"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "$ref": "#/definitions/layout"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "VerticalLayout"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "$ref": "#/definitions/layout"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "Group"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "$ref": "#/definitions/group"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "Categorization"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "$ref": "#/definitions/categorization"
+          }
+        }
+      ]
+    },
+    "elements": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/element"
+      }
+    },
+    "control": {
+      "type": "object",
+      "properties": {
+        "type": true,
+        "scope": {
+          "$ref": "#/definitions/scope"
+        },
+        "label": {
+          "description": "Overrides the data schema title. false hides the label.",
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            {
+              "type": "boolean"
+            }
+          ]
+        },
+        "i18n": {
+          "$ref": "#/definitions/i18n"
+        },
+        "options": {
+          "$ref": "#/definitions/controlOptions"
+        },
+        "rule": {
+          "$ref": "#/definitions/rule"
+        }
+      },
+      "required": [
+        "type",
+        "scope"
+      ],
+      "additionalProperties": false
+    },
+    "label": {
+      "type": "object",
+      "properties": {
+        "type": true,
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "i18n": {
+          "$ref": "#/definitions/i18n"
+        },
+        "options": {
+          "$ref": "#/definitions/options"
+        },
+        "rule": {
+          "$ref": "#/definitions/rule"
+        }
+      },
+      "required": [
+        "type",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "layout": {
+      "type": "object",
+      "properties": {
+        "type": true,
+        "elements": {
+          "$ref": "#/definitions/elements"
+        },
+        "options": {
+          "$ref": "#/definitions/options"
+        },
+        "rule": {
+          "$ref": "#/definitions/rule"
+        }
+      },
+      "required": [
+        "type",
+        "elements"
+      ],
+      "additionalProperties": false
+    },
+    "group": {
+      "type": "object",
+      "properties": {
+        "type": true,
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "i18n": {
+          "$ref": "#/definitions/i18n"
+        },
+        "elements": {
+          "$ref": "#/definitions/elements"
+        },
+        "options": {
+          "$ref": "#/definitions/options"
+        },
+        "rule": {
+          "$ref": "#/definitions/rule"
+        }
+      },
+      "required": [
+        "type",
+        "label",
+        "elements"
+      ],
+      "additionalProperties": false
+    },
+    "categorization": {
+      "type": "object",
+      "properties": {
+        "type": true,
+        "elements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/category"
+          }
+        },
+        "options": {
+          "$ref": "#/definitions/categorizationOptions"
+        }
+      },
+      "required": [
+        "type",
+        "elements"
+      ],
+      "additionalProperties": false
+    },
+    "category": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "Category"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "i18n": {
+          "$ref": "#/definitions/i18n"
+        },
+        "elements": {
+          "$ref": "#/definitions/elements"
+        },
+        "options": {
+          "$ref": "#/definitions/options"
+        },
+        "rule": {
+          "$ref": "#/definitions/rule"
+        }
+      },
+      "required": [
+        "type",
+        "label",
+        "elements"
+      ],
+      "additionalProperties": false
+    },
+    "i18n": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S",
+      "description": "Base key for translations. Renderers append suffixes such as .label and .description."
+    },
+    "scope": {
+      "description": "Location in the data schema. # is the whole value, or the item inside an array detail.",
+      "type": "string",
+      "pattern": "^#(/properties/[^/]+)*$"
+    },
+    "options": {
+      "type": "object",
+      "patternProperties": {
+        "^x-[a-z0-9]+(-[a-z0-9]+)+$": {}
+      },
+      "additionalProperties": false
+    },
+    "categorizationOptions": {
+      "type": "object",
+      "properties": {
+        "variant": {
+          "const": "stepper"
+        },
+        "showNavButtons": {
+          "type": "boolean"
+        }
+      },
+      "patternProperties": {
+        "^x-[a-z0-9]+(-[a-z0-9]+)+$": {}
+      },
+      "additionalProperties": false
+    },
+    "controlOptions": {
+      "type": "object",
+      "properties": {
+        "widget": {
+          "$ref": "#/definitions/widget"
+        },
+        "multi": {
+          "type": "boolean"
+        },
+        "format": {
+          "enum": [
+            "radio",
+            "date",
+            "time",
+            "date-time"
+          ]
+        },
+        "orientation": {
+          "enum": [
+            "horizontal",
+            "vertical"
+          ]
+        },
+        "placeholder": {
+          "type": "string"
+        },
+        "readonly": {
+          "type": "boolean"
+        },
+        "slider": {
+          "type": "boolean"
+        },
+        "toggle": {
+          "type": "boolean"
+        },
+        "autocomplete": {
+          "type": "boolean"
+        },
+        "trim": {
+          "type": "boolean"
+        },
+        "restrict": {
+          "type": "boolean"
+        },
+        "focus": {
+          "type": "boolean"
+        },
+        "showUnfocusedDescription": {
+          "type": "boolean"
+        },
+        "hideRequiredAsterisk": {
+          "type": "boolean"
+        },
+        "hideEmptyOption": {
+          "type": "boolean"
+        },
+        "elementLabelProp": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "showSortButtons": {
+          "type": "boolean"
+        },
+        "disableAdd": {
+          "type": "boolean"
+        },
+        "disableRemove": {
+          "type": "boolean"
+        },
+        "detail": {
+          "anyOf": [
+            {
+              "enum": [
+                "DEFAULT",
+                "GENERATED",
+                "REGISTERED"
+              ]
+            },
+            {
+              "$ref": "#/definitions/element"
+            }
+          ]
+        }
+      },
+      "patternProperties": {
+        "^x-[a-z0-9]+(-[a-z0-9]+)+$": {}
+      },
+      "additionalProperties": false
+    },
+    "widget": {
+      "description": "An input that needs explicit renderer support. A renderer that does not implement it must refuse the form.",
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "file",
+            "signature",
+            "terms"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "file"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "$ref": "#/definitions/fileWidget"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "signature"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "$ref": "#/definitions/signatureWidget"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "terms"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "$ref": "#/definitions/termsWidget"
+          }
+        }
+      ]
+    },
+    "fileWidget": {
+      "type": "object",
+      "properties": {
+        "type": true,
+        "accept": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^([a-z]+/([a-z0-9][a-z0-9.+-]*|\\*)|\\.[A-Za-z0-9]+)$"
+          }
+        },
+        "maxBytes": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false
+    },
+    "signatureWidget": {
+      "type": "object",
+      "properties": {
+        "type": true
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false
+    },
+    "termsWidget": {
+      "type": "object",
+      "properties": {
+        "type": true,
+        "documentId": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            {
+              "type": "integer",
+              "minimum": 1
+            }
+          ]
+        },
+        "requireScroll": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "type",
+        "documentId",
+        "version"
+      ],
+      "additionalProperties": false
+    },
+    "rule": {
+      "type": "object",
+      "properties": {
+        "effect": {
+          "enum": [
+            "HIDE",
+            "SHOW",
+            "ENABLE",
+            "DISABLE"
+          ]
+        },
+        "condition": {
+          "$ref": "#/definitions/condition"
+        }
+      },
+      "required": [
+        "effect",
+        "condition"
+      ],
+      "additionalProperties": false
+    },
+    "condition": {
+      "type": "object",
+      "if": {
+        "properties": {
+          "type": true
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "type": {
+            "enum": [
+              "LEAF",
+              "AND",
+              "OR"
+            ]
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "LEAF"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "$ref": "#/definitions/leafCondition"
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "AND"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "$ref": "#/definitions/composedCondition"
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "OR"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "$ref": "#/definitions/composedCondition"
+            }
+          }
+        ]
+      },
+      "else": {
+        "$ref": "#/definitions/schemaCondition"
+      }
+    },
+    "schemaCondition": {
+      "type": "object",
+      "properties": {
+        "scope": {
+          "$ref": "#/definitions/scope"
+        },
+        "schema": {
+          "$ref": "http://json-schema.org/draft-07/schema#"
+        },
+        "failWhenUndefined": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "scope",
+        "schema"
+      ],
+      "additionalProperties": false
+    },
+    "leafCondition": {
+      "type": "object",
+      "properties": {
+        "type": true,
+        "scope": {
+          "$ref": "#/definitions/scope"
+        },
+        "expectedValue": true
+      },
+      "required": [
+        "type",
+        "scope",
+        "expectedValue"
+      ],
+      "additionalProperties": false
+    },
+    "composedCondition": {
+      "type": "object",
+      "properties": {
+        "type": true,
+        "conditions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/definitions/condition"
+          }
+        }
+      },
+      "required": [
+        "type",
+        "conditions"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

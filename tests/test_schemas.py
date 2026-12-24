@@ -27,6 +27,7 @@ SCHEMAS = {
     for name in ("schema", "rule", "uischema")
 }
 REGISTRY = Registry(retrieve=reject_retrieval)
+SCHEMAS["strict"] = read_json("profiles/strict/v1/uischema.json")
 for schema in SCHEMAS.values():
     resource = Resource.from_contents(schema, default_specification=DRAFT7)
     # Register both spellings of the empty fragment explicitly.
@@ -174,6 +175,115 @@ class SpecificationTests(unittest.TestCase):
         self.assertTrue(self.validator("rule").is_valid({
             "effect": "SHOW", "condition": {"type": "AND", "conditions": [{}]},
         }))
+
+    def test_strict_accepts_every_example(self):
+        example = ROOT / "profiles/strict/v1/example"
+        for directory in [*sorted((ROOT / "examples").iterdir()), example]:
+            with self.subTest(example=directory.name):
+                ui = json.loads((directory / "uischema.json").read_text())
+                self.validator("strict").validate(ui)
+
+        schema = json.loads((example / "schema.json").read_text())
+        ui = json.loads((example / "uischema.json").read_text())
+        data = json.loads((example / "data.json").read_text())
+        self.validator("schema").validate(schema)
+        values = Draft7Validator(schema, registry=REGISTRY)
+        values.validate(data)
+        for change in ({"acceptTerms": False}, {"fullName": ""}, {"photo": ""}):
+            with self.subTest(change=change):
+                self.assertFalse(values.is_valid({**data, **change}))
+        self.assertFalse(values.is_valid({k: v for k, v in data.items() if k != "guestName"}))
+
+        def scopes(value):
+            if isinstance(value, dict):
+                if "scope" in value:
+                    yield value["scope"]
+                for child in value.values():
+                    yield from scopes(child)
+            elif isinstance(value, list):
+                for child in value:
+                    yield from scopes(child)
+
+        for scope in scopes(ui):
+            self.assertIn(scope.removeprefix("#/properties/"), schema["properties"])
+
+    def test_strict_accepts_what_upstream_rejects(self):
+        control = {"type": "Control", "scope": "#/properties/name"}
+        for document in ({**control, "i18n": "name"}, {**control, "label": False}):
+            with self.subTest(document=document):
+                self.assertFalse(self.validator("uischema").is_valid(document))
+                self.validator("strict").validate(document)
+
+    def test_strict_extensions_and_nesting(self):
+        control = {"type": "Control", "scope": "#/properties/name"}
+        leaf = {"type": "LEAF", "scope": "#/properties/on", "expectedValue": True}
+        for document in (
+            {**control, "options": {"x-acme-theme": {"any": "value"}}},
+            {**control, "options": {"detail": {"type": "VerticalLayout", "elements": [
+                {"type": "Control", "scope": "#"},
+            ]}}},
+            {**control, "scope": "#/properties/address/properties/city"},
+            {**control, "rule": {"effect": "HIDE", "condition": {"type": "OR", "conditions": [
+                leaf, {"type": "AND", "conditions": [{"scope": "#", "schema": True}]},
+            ]}}},
+        ):
+            with self.subTest(document=document):
+                self.validator("strict").validate(document)
+
+    def test_strict_rejects(self):
+        control = {"type": "Control", "scope": "#/properties/name"}
+
+        def options(value):
+            return {**control, "options": value}
+
+        def widget(value):
+            return options({"widget": value})
+
+        def condition(value):
+            return {**control, "rule": {"effect": "SHOW", "condition": value}}
+
+        terms = {"type": "terms", "documentId": "doc", "version": 1}
+        cases = [
+            {},
+            {"type": "Label"},
+            {"type": "Label", "text": ""},
+            {"type": "Label", "text": "  "},
+            {"type": "Unknown"},
+            {"type": "Control"},
+            {"type": "Category", "label": "Root", "elements": []},
+            {"type": "Categorization", "elements": [{}]},
+            {"type": "Categorization", "elements": [{"type": "Category", "elements": []}]},
+            {"type": "Categorization", "elements": [
+                {"type": "Group", "label": "Not a category", "elements": []},
+            ]},
+            {"type": "Categorization", "elements": [], "options": {"variant": "steper"}},
+            {"type": "VerticalLayout", "elements": [{}]},
+            {**control, "scope": "#/properties/"},
+            {**control, "scope": "#/"},
+            {**control, "i18n": ""},
+            {**control, "unknown": True},
+            options({"mutli": True}),
+            options({"multi": "yes"}),
+            options({"x-theme": True}),  # The vendor name is required.
+            options({"detail": {}}),
+            widget("signature"),
+            widget({}),
+            widget({"type": "sigature"}),
+            widget({"type": "signature", "accept": ["image/png"]}),
+            widget({"type": "file", "accept": ["png"]}),
+            widget({"type": "file", "maxBytes": 0}),
+            widget({"type": "terms"}),
+            widget({**terms, "requireScrol": True}),
+            condition({}),
+            condition({"type": "AND", "conditions": [{}]}),
+            condition({"type": "AND", "conditions": []}),
+            condition({"type": "XOR", "conditions": [{"scope": "#", "schema": True}]}),
+            condition({"scope": "#", "schema": True, "failWhenUndefind": True}),
+        ]
+        self.validator("strict").validate(widget({**terms, "requireScroll": True}))
+        for document in cases:
+            with self.subTest(document=document):
+                self.assertFalse(self.validator("strict").is_valid(document))
 
 
 if __name__ == "__main__":

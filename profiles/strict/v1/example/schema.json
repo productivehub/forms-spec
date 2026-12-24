@@ -1,0 +1,62 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "fullName": {
+      "type": "string",
+      "title": "Legal name",
+      "minLength": 1
+    },
+    "notes": {
+      "type": "string",
+      "title": "Anything we should know?",
+      "maxLength": 500
+    },
+    "hasGuest": {
+      "type": "boolean",
+      "title": "I am bringing a guest"
+    },
+    "guestName": {
+      "type": "string",
+      "title": "Guest name",
+      "minLength": 1
+    },
+    "photo": {
+      "type": "string",
+      "title": "Photo of your document",
+      "minLength": 1
+    },
+    "acceptTerms": {
+      "type": "boolean",
+      "const": true,
+      "title": "I have read and agree to the terms"
+    },
+    "signature": {
+      "type": "string",
+      "title": "Signature",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "fullName",
+    "photo",
+    "acceptTerms",
+    "signature"
+  ],
+  "additionalProperties": false,
+  "if": {
+    "properties": {
+      "hasGuest": {
+        "const": true
+      }
+    },
+    "required": [
+      "hasGuest"
+    ]
+  },
+  "then": {
+    "required": [
+      "guestName"
+    ]
+  }
+}

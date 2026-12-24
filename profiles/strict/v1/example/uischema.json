@@ -1,0 +1,99 @@
+{
+  "type": "Categorization",
+  "options": {
+    "variant": "stepper",
+    "showNavButtons": true
+  },
+  "elements": [
+    {
+      "type": "Category",
+      "label": "Your details",
+      "i18n": "details",
+      "elements": [
+        {
+          "type": "Control",
+          "scope": "#/properties/fullName",
+          "label": "Full legal name",
+          "i18n": "fullName"
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/notes",
+          "options": {
+            "multi": true
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/hasGuest"
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/guestName",
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/hasGuest",
+              "schema": {
+                "const": true
+              },
+              "failWhenUndefined": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "Category",
+      "label": "Document",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "Upload a clear photo of your document."
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/photo",
+          "label": false,
+          "options": {
+            "widget": {
+              "type": "file",
+              "accept": [
+                "image/jpeg",
+                "image/png"
+              ],
+              "maxBytes": 10485760
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "Category",
+      "label": "Agree and sign",
+      "elements": [
+        {
+          "type": "Control",
+          "scope": "#/properties/acceptTerms",
+          "options": {
+            "widget": {
+              "type": "terms",
+              "documentId": "participation-terms",
+              "version": 3,
+              "requireScroll": true
+            }
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/signature",
+          "options": {
+            "widget": {
+              "type": "signature"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
